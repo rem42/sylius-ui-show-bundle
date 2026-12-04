@@ -1,4 +1,4 @@
-{%- if field.svgAllowed and '<svg' in value -%}
+{%- if field.isSvg(value) -%}
     {{ value|raw }}
 {%- elseif ':' in value -%}
     {{ ux_icon(value, {class: 'size-4', 'aria-hidden': 'true'}) }}

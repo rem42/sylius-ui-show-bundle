@@ -157,7 +157,7 @@ final class ElementTest extends TestCase
         self::assertSame('primary', AssociationField::create('customer')->getBadgeColor());
         self::assertNull(ProgressField::create('progress')->getColor());
         self::assertSame('warning', ProgressField::create('progress')->setColor(Color::Warning)->getColor());
-        self::assertSame(['new' => 'info'], EnumField::create('state')->setBadge(['new' => Color::Info])->getBadge());
+        self::assertSame('info', EnumField::create('state')->setBadge(['new' => Color::Info])->getBadgeColor('new'));
     }
 
     public function testThemeSpecificColorsAreRejected(): void

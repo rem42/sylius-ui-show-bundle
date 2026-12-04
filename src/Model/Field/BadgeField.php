@@ -5,39 +5,24 @@ declare(strict_types=1);
 namespace Rem42\SyliusUiShow\Model\Field;
 
 use Rem42\SyliusUiShow\Model\AbstractField;
-use Rem42\SyliusUiShow\Model\Color;
 
 class BadgeField extends AbstractField
 {
+    use ColorMappingTrait;
+
     public function getType(): string
     {
         return 'badge';
     }
 
     /**
-     * @param array<int|string, Color|string> $colorMapping value => color
+     * Values displayed as badges: every item of an iterable, or the value itself.
+     *
+     * @return list<mixed>
      */
-    public function setColorMapping(array $colorMapping): static
+    public function getItems(mixed $value): array
     {
-        return $this->setOption('color_mapping', $colorMapping);
-    }
-
-    /**
-     * @return array<int|string, string>
-     */
-    public function getColorMapping(): array
-    {
-        return $this->getColorMapOption('color_mapping');
-    }
-
-    public function setDefaultColor(Color|string $color): static
-    {
-        return $this->setOption('default_color', $color);
-    }
-
-    public function getDefaultColor(): string
-    {
-        return $this->getColorOption('default_color') ?? Color::Secondary->value;
+        return is_iterable($value) ? iterator_to_array($value, false) : [$value];
     }
 
     public function setOutline(bool $outline = true): static

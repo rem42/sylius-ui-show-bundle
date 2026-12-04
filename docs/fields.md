@@ -40,13 +40,13 @@ theme's `empty` template renders the translated `getEmptyValue()`.
 | `AssociationField` | `association` | `setDisplayMode(link\|list\|inline\|badge)`, `setLabelProperty(path)`, `setRoute(name, [param => path])`, `setBadgeColor()`. |
 | `CollectionField`  | `collection`  | `withColumns(FieldInterface ...)` — renders a table, each column being a field resolved against every item. `setEmptyValue()` defaults to `sylius.ui.no_results_to_display`. |
 | `BadgeField`       | `badge`       | `setColorMapping([value => color])`, `setDefaultColor()`, `setOutline()`, `setPill()`. Iterable values render one badge per item. |
-| `StatusField`      | `status`      | `setColorMapping([value => color])`, `setAnimated()`.                                                              |
+| `StatusField`      | `status`      | `setColorMapping([value => color])`, `setDefaultColor()` (default `secondary`), `setAnimated()`.                   |
 | `ProgressField`    | `progress`    | `setMax(int\|float)` (default 100), `setColor(?Color)`.                                                           |
 | `ImageField`       | `image`       | `setShape(square\|rounded\|circle)`, `setSize(xs\|sm\|md\|lg\|xl)`, `setLightbox()`, `setBasePath(?string)`.        |
 | `IconField`        | `icon`        | Renders `<i class="{value}">`. `setSvgAllowed()` outputs raw `<svg>` values (**not escaped**: trusted data only).     |
 | `UrlField`         | `url`         | `setNewTab()`, `setLabelProperty(path)`. `javascript:`/`data:`/`vbscript:` URLs are rendered as text.                |
 | `FileField`        | `file`        | Same as `UrlField`, rendered as a download button.                                                                 |
-| `SensitiveField`   | `sensitive`   | `setBlurred(radius = '5px')` (revealed on hover/focus, default) or `setMasked(maskCharacter = '*', visibleCharacters = 0)`.|
+| `SensitiveField`   | `sensitive`   | `setBlurred(radius = '5px')` (revealed on hover/focus, default) or `setMasked(maskCharacter = '*', visibleCharacters = 0)`. Blurring only hides the value from onlookers: it is in the HTML. Use `setMasked()` when it must not reach the browser.|
 | `TwigField`        | `twig`        | Renders the value with your template (required): `TwigField::create('stock')->setTemplate('admin/stock.html.twig')`. |
 
 Colors are semantic, so that every theme can render them: `Rem42\SyliusUiShow\Model\Color` cases or their values
@@ -76,6 +76,15 @@ CollectionField::create('items')->withColumns(
 
 SensitiveField::create('iban')->setMasked('•', 4);
 ```
+
+## Presentation rules
+
+What a value looks like is decided by the field, in PHP, so every theme renders the same thing and the rules can be
+unit-tested: `StringField::format()` (truncation), `SensitiveField::format()` (masking), `ProgressField::getPercent()`,
+`EnumField::getChoiceLabel()` / `getBadgeColor()`, `BadgeField` / `StatusField::getColorFor()`,
+`UrlField::getHref()` (null for `javascript:`, `data:` and `vbscript:` URLs), `FileField::getFileName()`,
+`ImageField::getSource()` / `getLightboxHref()`, `IconField::isSvg()`. Templates only turn their results into markup:
+call them when overriding a field template, e.g. `{{ field.format(value) }}`.
 
 ## Custom value template
 

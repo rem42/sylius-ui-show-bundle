@@ -1,5 +1,2 @@
-{%- set text = value|rem42_sylius_ui_show_string -%}
-{%- if field.maxLength is not null and text|length > field.maxLength -%}
-    {%- set text = text|slice(0, field.maxLength) ~ '…' -%}
-{%- endif -%}
+{%- set text = field.format(value) -%}
 {%- if field.multiline -%}{{ text|nl2br }}{%- else -%}{{ text }}{%- endif -%}

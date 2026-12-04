@@ -6,6 +6,7 @@ namespace Rem42\SyliusUiShow\Model\Field;
 
 use Rem42\SyliusUiShow\Model\AbstractField;
 use Rem42\SyliusUiShow\Model\Color;
+use Rem42\SyliusUiShow\Model\Value;
 
 class EnumField extends AbstractField
 {
@@ -52,13 +53,26 @@ class EnumField extends AbstractField
         return $this->setOption('badge', $badge);
     }
 
-    /**
-     * @return bool|array<int|string, string>
-     */
-    public function getBadge(): bool|array
+    public function hasBadge(): bool
     {
         $badge = $this->getOption('badge', false);
 
-        return \is_array($badge) ? $this->getColorMapOption('badge') : true === $badge;
+        return true === $badge || \is_array($badge);
+    }
+
+    /**
+     * Color of the badge of a value: the one mapped by setBadge([...]), or "secondary".
+     */
+    public function getBadgeColor(mixed $value): string
+    {
+        return $this->getColorMapOption('badge')[Value::key($value)] ?? Color::Secondary->value;
+    }
+
+    /**
+     * Label of a value: its choice, else the case name of an enum, else the value itself.
+     */
+    public function getChoiceLabel(mixed $value): string
+    {
+        return $this->getChoices()[Value::key($value)] ?? ($value instanceof \UnitEnum ? $value->name : Value::toString($value));
     }
 }

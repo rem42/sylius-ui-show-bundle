@@ -1,5 +1,4 @@
-{%- set key = value.value ?? value.name ?? value -%}
-{%- set dot_color = field.colorMapping[key] ?? 'secondary' -%}
+{%- set dot_color = field.getColorFor(value) -%}
 {%- set status_text = value|rem42_sylius_ui_show_string -%}
 <span class="inline-flex items-center gap-1.5">
     <twig:shadcn_admin_ui:dot :color="dot_color" :pulse="field.animated" />

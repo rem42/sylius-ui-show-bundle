@@ -1,6 +1,5 @@
-{%- for item in (value is iterable ? value : [value]) -%}
-    {%- set key = item.value ?? item.name ?? item -%}
-    {%- set color = field.colorMapping[key] ?? field.defaultColor -%}
+{%- for item in field.getItems(value) -%}
+    {%- set color = field.getColorFor(item) -%}
     {%- set classes = ['badge'] -%}
     {%- set classes = classes|merge(field.outline ? ['badge-outline', 'text-' ~ color] : ['bg-' ~ color, 'text-' ~ color ~ '-fg']) -%}
     {%- set classes = field.pill ? classes|merge(['badge-pill']) : classes -%}

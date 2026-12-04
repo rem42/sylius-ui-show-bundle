@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Rem42\SyliusUiShow\Model\Field;
 
 use Rem42\SyliusUiShow\Model\AbstractField;
+use Rem42\SyliusUiShow\Model\Value;
 
 /**
  * Hides a sensitive value: blurred until hovered, or masked with a character.
@@ -97,6 +98,24 @@ class SensitiveField extends AbstractField
         $visible = $this->getOption('visible');
 
         return \is_int($visible) ? max(0, $visible) : 0;
+    }
+
+    /**
+     * The value as text: masked (only the trailing visible characters are kept), or as is when blurred.
+     * A blurred value is in the HTML: blurring hides it from onlookers, not from the page source.
+     */
+    public function format(mixed $value): string
+    {
+        $text = Value::toString($value);
+
+        if (!$this->isMasked()) {
+            return $text;
+        }
+
+        $length = mb_strlen($text);
+        $visible = min($this->getVisibleCharacters(), $length);
+
+        return str_repeat($this->getMaskCharacter(), $length - $visible) . mb_substr($text, $length - $visible);
     }
 
     /**

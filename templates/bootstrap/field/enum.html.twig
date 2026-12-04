@@ -1,11 +1,7 @@
-{#- Backed enums are mapped by value, pure enums by case name, scalars as is -#}
-{%- set key = value.value ?? value.name ?? value -%}
-{%- set label = field.choices[key] ?? value.name ?? value -%}
+{%- set label = field.getChoiceLabel(value) -%}
 {%- set label = field.translatable ? label|trans({}, field.translationDomain) : label -%}
-{%- set badge = field.badge -%}
-{%- if badge is same as(false) -%}
-    {{- label -}}
+{%- if field.hasBadge -%}
+    <span class="badge bg-{{ field.getBadgeColor(value) }}-lt">{{ label }}</span>
 {%- else -%}
-    {%- set color = badge is iterable ? (badge[key] ?? 'secondary') : 'secondary' -%}
-    <span class="badge bg-{{ color }}-lt">{{ label }}</span>
+    {{- label -}}
 {%- endif -%}

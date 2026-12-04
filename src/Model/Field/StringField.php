@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Rem42\SyliusUiShow\Model\Field;
 
 use Rem42\SyliusUiShow\Model\AbstractField;
+use Rem42\SyliusUiShow\Model\Value;
 
 class StringField extends AbstractField
 {
@@ -39,5 +40,16 @@ class StringField extends AbstractField
         $maxLength = $this->getOption('max_length');
 
         return \is_int($maxLength) ? $maxLength : null;
+    }
+
+    /**
+     * The value as text, truncated to the max length (an ellipsis is appended).
+     */
+    public function format(mixed $value): string
+    {
+        $text = Value::toString($value);
+        $maxLength = $this->getMaxLength();
+
+        return null !== $maxLength && mb_strlen($text) > $maxLength ? mb_substr($text, 0, $maxLength) . '…' : $text;
     }
 }

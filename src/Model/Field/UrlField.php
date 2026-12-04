@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Rem42\SyliusUiShow\Model\Field;
 
 use Rem42\SyliusUiShow\Model\AbstractField;
+use Rem42\SyliusUiShow\Model\Value;
 
 class UrlField extends AbstractField
 {
@@ -36,5 +37,15 @@ class UrlField extends AbstractField
         $property = $this->getOption('label_property');
 
         return \is_string($property) ? $property : null;
+    }
+
+    /**
+     * The value as link target, null when it is not a safe URL (javascript:, data:, vbscript:).
+     */
+    public function getHref(mixed $value): ?string
+    {
+        $url = Value::toString($value);
+
+        return Value::isSafeUrl($url) ? $url : null;
     }
 }

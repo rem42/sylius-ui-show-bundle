@@ -1,8 +1,7 @@
 {#- Semantic colors of rem42/sylius-ui-show-bundle, turned into classes by the palette (shared/helper/palette.html.twig). -#}
 <div class="flex flex-wrap gap-1">
-    {%- for item in (value is iterable ? value : [value]) -%}
-        {%- set key = item.value ?? item.name ?? item -%}
-        {%- set badge_color = field.colorMapping[key] ?? field.defaultColor -%}
+    {%- for item in field.getItems(value) -%}
+        {%- set badge_color = field.getColorFor(item) -%}
         {%- set badge_text = item|rem42_sylius_ui_show_string -%}
         <twig:shadcn_admin_ui:badge :color="badge_color" :light="field.outline">{{ badge_text }}</twig:shadcn_admin_ui:badge>
     {%- endfor -%}

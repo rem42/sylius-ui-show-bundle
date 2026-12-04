@@ -2,6 +2,25 @@
 
 ## From 1.x to 2.0
 
+### Presentation rules move from the templates to the fields
+
+The rules shared by both themes now live in the field classes; overridden field templates should call them:
+
+| Before (template)                                               | After                                                   |
+|-----------------------------------------------------------------|---------------------------------------------------------|
+| truncation with `field.maxLength`                               | `field.format(value)` (`StringField`)                   |
+| masking with `field.maskCharacter` / `field.visibleCharacters`  | `field.format(value)` (`SensitiveField`)                |
+| `value / field.max * 100`                                       | `field.getPercent(value)` (`ProgressField`)             |
+| `field.choices[value.value ?? value.name ?? value]`             | `field.getChoiceLabel(value)` (`EnumField`)             |
+| `field.badge` / `badge[key] ?? 'secondary'`                     | `field.hasBadge` / `field.getBadgeColor(value)`         |
+| `field.colorMapping[key] ?? field.defaultColor`                 | `field.getColorFor(value)` (`BadgeField`, `StatusField`) |
+| `value matches '/^\\s*(javascript\|data\|vbscript):/i'`         | `field.getHref(value)` is null (`UrlField`, `FileField`) |
+| `(field.basePath ?? '') ~ value`, lightbox safety               | `field.getSource(value)` / `field.getLightboxHref(value)` |
+| `field.svgAllowed and '<svg' in value`                          | `field.isSvg(value)` (`IconField`)                      |
+
+- `EnumField::getBadge()` is removed: use `hasBadge()` and `getBadgeColor($value)`.
+- `StatusField` gains `setDefaultColor()` (default `secondary`, as before).
+
 ### Field envelope: empty state and attributes
 
 - Field templates are no longer rendered for empty values. `FieldInterface::isEmpty($value)` decides (null, `''` and

@@ -1,6 +1,7 @@
-{%- set label = field.labelProperty ? rem42_sylius_ui_show_value(resource, field.labelProperty) : value -%}
-{%- if value matches '/^\\s*(javascript|data|vbscript):/i' -%}
+{%- set href = field.getHref(value) -%}
+{%- if href is null -%}
     {{ value }}
 {%- else -%}
-    <a href="{{ value }}"{% if field.newTab %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ label|rem42_sylius_ui_show_string }}</a>
+    {%- set label = field.labelProperty ? rem42_sylius_ui_show_value(resource, field.labelProperty) : value -%}
+    <a href="{{ href }}"{% if field.newTab %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ label|rem42_sylius_ui_show_string }}</a>
 {%- endif -%}

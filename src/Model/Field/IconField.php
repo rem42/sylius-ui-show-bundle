@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Rem42\SyliusUiShow\Model\Field;
 
 use Rem42\SyliusUiShow\Model\AbstractField;
+use Rem42\SyliusUiShow\Model\Value;
 
 /**
  * Renders a CSS icon class (e.g. "ti ti-star"). Raw SVG output must be explicitly allowed as it is not escaped.
@@ -34,5 +35,13 @@ class IconField extends AbstractField
     public function isSvgAllowed(): bool
     {
         return true === $this->getOption('allow_svg', false);
+    }
+
+    /**
+     * Whether the value is raw SVG to output unescaped: only when explicitly allowed.
+     */
+    public function isSvg(mixed $value): bool
+    {
+        return $this->isSvgAllowed() && str_contains(Value::toString($value), '<svg');
     }
 }

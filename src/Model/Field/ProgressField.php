@@ -26,6 +26,20 @@ class ProgressField extends AbstractField
         return \is_int($max) || \is_float($max) ? $max : 100;
     }
 
+    /**
+     * Percentage of the max reached by the value, between 0 and 100, rounded to one decimal.
+     */
+    public function getPercent(mixed $value): float
+    {
+        $max = $this->getMax();
+
+        if ($max <= 0 || !is_numeric($value)) {
+            return 0.0;
+        }
+
+        return round(min(100, max(0, $value / $max * 100)), 1);
+    }
+
     public function setColor(Color|string|null $color): static
     {
         return $this->setOption('color', $color);

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Rem42\SyliusUiShow\Model\Field;
 
 use Rem42\SyliusUiShow\Model\AbstractField;
+use Rem42\SyliusUiShow\Model\Value;
 
 class ImageField extends AbstractField
 {
@@ -32,7 +33,7 @@ class ImageField extends AbstractField
     }
 
     /**
-     * Tabler avatar size (xs, sm, md, lg, xl), null for the default size.
+     * Size of the image (xs, sm, md, lg, xl), null for the theme's default size.
      */
     public function setSize(?string $size): static
     {
@@ -72,5 +73,23 @@ class ImageField extends AbstractField
         $basePath = $this->getOption('base_path');
 
         return \is_string($basePath) ? $basePath : null;
+    }
+
+    /**
+     * The image URL: the base path followed by the value.
+     */
+    public function getSource(mixed $value): string
+    {
+        return ($this->getBasePath() ?? '') . Value::toString($value);
+    }
+
+    /**
+     * Target of the lightbox link, null without lightbox or when the source is not a safe URL.
+     */
+    public function getLightboxHref(mixed $value): ?string
+    {
+        $source = $this->getSource($value);
+
+        return $this->hasLightbox() && Value::isSafeUrl($source) ? $source : null;
     }
 }
