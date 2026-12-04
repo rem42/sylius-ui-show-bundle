@@ -16,9 +16,19 @@ class IconField extends AbstractField
         return 'icon';
     }
 
+    public function setSvgAllowed(bool $svgAllowed = true): static
+    {
+        return $this->setOption('allow_svg', $svgAllowed);
+    }
+
+    /**
+     * @deprecated since 1.1, use {@see setSvgAllowed()} instead
+     */
     public function setAllowSvg(bool $allowSvg = true): static
     {
-        return $this->setOption('allow_svg', $allowSvg);
+        trigger_deprecation('rem42/sylius-ui-show-bundle', '1.1', 'Method "%s()" is deprecated, use "%s::setSvgAllowed()" instead.', __METHOD__, static::class);
+
+        return $this->setSvgAllowed($allowSvg);
     }
 
     public function isSvgAllowed(): bool

@@ -20,4 +20,13 @@ class Tabs extends CompositeElement
     {
         return $this->addChild($tab);
     }
+
+    public function withTabs(Tab ...$tabs): static
+    {
+        foreach ($tabs as $tab) {
+            $this->addTab($tab);
+        }
+
+        return $this;
+    }
 }

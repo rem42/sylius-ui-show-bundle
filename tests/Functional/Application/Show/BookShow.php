@@ -35,12 +35,12 @@ final class BookShow
                                 ->setLabel('Author')
                                 ->setRoute('app_author_show'),
                         )
-                        ->add('available', 'pages', 'publishedAt', 'tags', 'coverImage'),
+                        ->withFields('available', 'pages', 'publishedAt', 'tags', 'coverImage'),
                 ),
                 Column::create(4)->withChildren(
                     Card::create('meta')->setHeader(false)->withChildren(
                         EnumField::create('status')->setLabel('Status')->setBadge(['published' => 'success']),
-                        SensitiveField::create('isbn')->setLabel('ISBN')->mask('#', 4),
+                        SensitiveField::create('isbn')->setLabel('ISBN')->setMasked('#', 4),
                     ),
                     Hook::create('extra')->setHookName('app.book.show.extra'),
                 ),

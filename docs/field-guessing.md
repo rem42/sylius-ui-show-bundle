@@ -1,15 +1,15 @@
 # Field guessing
 
-Fields added with `add()` are *auto fields*: their type is guessed when the show is built.
+Fields added by their name with `withFields()` / `addField()` are *auto fields*: their type is guessed when the show is built.
 
 ```php
-Card::create('general')->add('name', 'enabled', 'createdAt', 'category', 'price');
+Card::create('general')->withFields('name', 'enabled', 'createdAt', 'category', 'price');
 ```
 
 Auto fields can be configured like any element, the configuration is kept on the guessed field:
 
 ```php
-$card->add('createdAt');
+$card->withFields('createdAt');
 $card->getChild('createdAt')?->setLabel('app.ui.created_at');
 ```
 

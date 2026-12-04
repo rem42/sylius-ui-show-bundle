@@ -16,7 +16,7 @@ final class BookShow
         $show->withChildren(
             Card::create('general')
                 ->withChildren(StringField::create('title'))
-                ->add('author', 'publishedAt', 'price', 'enabled'), // types are guessed
+                ->withFields('author', 'publishedAt', 'price', 'enabled'), // types are guessed
         );
     }
 }

@@ -147,7 +147,7 @@ final class AddLoyaltyCardListener
         $event->getShow()->find('main.sidebar')?->setPriority(10);
 
         $event->getShow()->addChild(
-            Card::create('loyalty')->add('loyaltyPoints')->setPriority(-10),
+            Card::create('loyalty')->withFields('loyaltyPoints')->setPriority(-10),
         );
     }
 }

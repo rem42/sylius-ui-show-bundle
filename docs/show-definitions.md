@@ -60,7 +60,8 @@ Every layout element (and the `ShowBuilder` itself) is a *composite* exposing th
 |----------------------------------------|-----------------------------------------------------------------------------|
 | `withChildren(ElementInterface ...$e)` | Adds several children.                                                      |
 | `addChild(ElementInterface $e)`        | Adds a child (replaces an existing child with the same name).               |
-| `add(string ...$names)`                | Adds fields whose type is [guessed](field-guessing.md).                     |
+| `withFields(FieldInterface\|string ...)` | Adds several fields; a field given by its name has its type [guessed](field-guessing.md). |
+| `addField(FieldInterface\|string)`      | Adds a field; a field given by its name has its type [guessed](field-guessing.md). |
 | `getChild($name)` / `hasChild($name)`  | Accesses a direct child.                                                    |
 | `find('a.b.c')`                        | Finds a descendant by a dot-separated path of names.                        |
 | `removeChild($name)`                   | Removes a child.                                                            |
@@ -78,7 +79,8 @@ Every element (layout or field) also shares:
 | `setEnabled(bool)`                             | Disabled elements are not rendered.                                                       |
 | `addClass(string ...)` / `removeClass()`       | Manages the HTML `class` attribute.                                                       |
 | `setAttribute($name, $value)`                  | Adds an HTML attribute (`true` renders a boolean attribute, `false`/`null` skips it).      |
-| `setOption($key, $value)` / `addOptions([])`   | Free options, readable in templates with `element.option('key')`.                         |
+| `withAttributes([])` / `setAttributes([])`     | Merges / replaces the HTML attributes. `removeAttribute($name)` removes one.              |
+| `setOption($key, $value)` / `withOptions([])`  | Free options, readable in templates with `element.option('key')`. `setOptions([])` replaces them, `removeOption($key)` removes one. |
 
 ## Adapting a show to the resource
 
@@ -88,9 +90,9 @@ The definition is executed for each rendering, so you can use the resource:
 public function __invoke(ShowBuilder $show, Order $order): void
 {
     $show->withChildren(
-        Card::create('customer')->add('customer', 'shippingAddress'),
+        Card::create('customer')->withFields('customer', 'shippingAddress'),
         Card::create('payment')
-            ->add('paymentState', 'total')
+            ->withFields('paymentState', 'total')
             ->setEnabled($order->isCheckoutCompleted()),
     );
 }

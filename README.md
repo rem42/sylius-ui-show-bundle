@@ -16,7 +16,7 @@ pages through Twig Hooks.
 - **Sylius Stack integration**: rendered automatically in the `sylius_admin.common.show.content` Twig Hook, configurable per resource.
 - **Layouts**: sections, responsive columns, cards, tabs, side navigation, details tables, datagrids, custom templates, Twig Hooks.
 - **16 field types**: string, number, boolean, datetime, enum, association, collection (table), badge, status, progress, image, icon, URL, file, sensitive, twig.
-- **Field guessing**: `->add('name', 'createdAt', 'category')` guesses types from Doctrine, PHP types and naming conventions.
+- **Field guessing**: `->withFields('name', 'createdAt', 'category')` guesses types from Doctrine, PHP types and naming conventions.
 - **Extensible**: one template per element type, custom element types, custom guessers, `ShowBuildEvent`, decoratable services.
 
 ## Installation
@@ -52,9 +52,10 @@ final class BookShow
         $show->withChildren(
             Section::create('main')->withChildren(
                 Column::create(8)->withChildren(
-                    Card::create('general')
-                        ->withChildren(StringField::create('description')->setMultiline())
-                        ->add('title', 'author', 'publishedAt'),   // types guessed
+                    Card::create('general')->withFields(
+                        StringField::create('description')->setMultiline(),
+                        'title', 'author', 'publishedAt',   // types guessed
+                    ),
                 ),
                 Column::create(4)->withChildren(
                     Card::create('status')->withChildren(

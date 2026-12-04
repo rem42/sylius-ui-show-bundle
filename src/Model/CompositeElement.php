@@ -27,13 +27,28 @@ abstract class CompositeElement extends AbstractElement implements CompositeElem
         return $this;
     }
 
-    public function add(string ...$names): static
+    public function addField(FieldInterface|string $field): static
     {
-        foreach ($names as $name) {
-            $this->addChild(AutoField::create($name));
+        return $this->addChild(\is_string($field) ? AutoField::create($field) : $field);
+    }
+
+    public function withFields(FieldInterface|string ...$fields): static
+    {
+        foreach ($fields as $field) {
+            $this->addField($field);
         }
 
         return $this;
+    }
+
+    /**
+     * @deprecated since 1.1, use {@see withFields()} instead
+     */
+    public function add(string ...$names): static
+    {
+        trigger_deprecation('rem42/sylius-ui-show-bundle', '1.1', 'Method "%s()" is deprecated, use "%s::withFields()" instead.', __METHOD__, static::class);
+
+        return $this->withFields(...$names);
     }
 
     public function hasChild(string $name): bool

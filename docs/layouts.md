@@ -1,7 +1,7 @@
 # Layout elements
 
 Layout elements live in `Rem42\SyliusUiShow\Model\Layout` and can be nested freely. All of them accept children through
-`withChildren()`, `addChild()` and `add()` (except `SideNavDivider` and `Hook`).
+`withChildren()`, `addChild()`, `withFields()` and `addField()` (except `SideNavDivider` and `Hook`).
 
 | Element        | Type (template key) | Markup (`bootstrap` theme; `shadcn` uses the Tailwind equivalents)        |
 |----------------|---------------------|---------------------------------------------------------------------------|
@@ -53,7 +53,7 @@ Tabs::create('details')->withChildren(
 );
 ```
 
-`Tabs::addTab(Tab $tab)` is a typed alternative to `addChild()`.
+`Tabs::withTabs(Tab ...$tabs)` / `addTab(Tab $tab)` are typed alternatives to `withChildren()` / `addChild()`.
 
 ## Side navigation
 
@@ -65,6 +65,8 @@ SideNav::create('menu')->withChildren(
 );
 ```
 
+`SideNav::withItems(SideNavItem|SideNavDivider ...$items)` / `addItem()` are typed alternatives to `withChildren()` / `addChild()`.
+
 The navigation is sticky on large screens; the first item is active.
 
 ## DetailsTable & Datagrid
@@ -74,9 +76,9 @@ Both render their **fields** with the label outside of the value:
 ```php
 DetailsTable::create('summary')
     ->setLabelWidth('30%') // default 230px
-    ->add('code', 'name', 'enabled', 'createdAt');
+    ->withFields('code', 'name', 'enabled', 'createdAt');
 
-Datagrid::create('meta')->add('createdAt', 'updatedAt', 'author');
+Datagrid::create('meta')->withFields('createdAt', 'updatedAt', 'author');
 ```
 
 ## Template

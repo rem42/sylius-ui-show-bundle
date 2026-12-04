@@ -29,7 +29,7 @@ abstract class AbstractElement implements ElementInterface
         private readonly string $name,
         array $options = [],
     ) {
-        $this->addOptions($options);
+        $this->withOptions($options);
     }
 
     /**
@@ -75,13 +75,37 @@ abstract class AbstractElement implements ElementInterface
         return $this;
     }
 
-    public function addOptions(array $options): static
+    public function setOptions(array $options): static
+    {
+        $this->options = [];
+
+        return $this->withOptions($options);
+    }
+
+    public function withOptions(array $options): static
     {
         foreach ($options as $key => $value) {
             $this->setOption((string) $key, $value);
         }
 
         return $this;
+    }
+
+    public function removeOption(string $key): static
+    {
+        unset($this->options[$key]);
+
+        return $this;
+    }
+
+    /**
+     * @deprecated since 1.1, use {@see withOptions()} instead
+     */
+    public function addOptions(array $options): static
+    {
+        trigger_deprecation('rem42/sylius-ui-show-bundle', '1.1', 'Method "%s()" is deprecated, use "%s::withOptions()" instead.', __METHOD__, static::class);
+
+        return $this->withOptions($options);
     }
 
     public function getAttributes(): array
@@ -102,6 +126,23 @@ abstract class AbstractElement implements ElementInterface
     public function setAttributes(array $attributes): static
     {
         $this->attributes = $attributes;
+
+        return $this;
+    }
+
+    /**
+     * @param array<string, mixed> $attributes
+     */
+    public function withAttributes(array $attributes): static
+    {
+        $this->attributes = [...$this->attributes, ...$attributes];
+
+        return $this;
+    }
+
+    public function removeAttribute(string $key): static
+    {
+        unset($this->attributes[$key]);
 
         return $this;
     }
@@ -183,7 +224,7 @@ abstract class AbstractElement implements ElementInterface
      */
     public function mergeStateFrom(self $element): static
     {
-        $this->addOptions($element->getOptions());
+        $this->withOptions($element->getOptions());
         $this->attributes = array_merge($this->attributes, $element->getAttributes());
         $this->label = $element->getLabel();
         $this->translationDomain = $element->getTranslationDomain();

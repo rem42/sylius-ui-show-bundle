@@ -26,6 +26,24 @@ interface ElementInterface
     public function setOption(string $key, mixed $value): static;
 
     /**
+     * Replaces every option.
+     *
+     * @param array<string, mixed> $options
+     */
+    public function setOptions(array $options): static;
+
+    /**
+     * Merges options into the existing ones.
+     *
+     * @param array<string, mixed> $options
+     */
+    public function withOptions(array $options): static;
+
+    public function removeOption(string $key): static;
+
+    /**
+     * @deprecated since 1.1, use {@see withOptions()} instead
+     *
      * @param array<string, mixed> $options
      */
     public function addOptions(array $options): static;
@@ -36,6 +54,22 @@ interface ElementInterface
     public function getAttributes(): array;
 
     public function setAttribute(string $key, mixed $value): static;
+
+    /**
+     * Replaces every HTML attribute.
+     *
+     * @param array<string, mixed> $attributes
+     */
+    public function setAttributes(array $attributes): static;
+
+    /**
+     * Merges HTML attributes into the existing ones.
+     *
+     * @param array<string, mixed> $attributes
+     */
+    public function withAttributes(array $attributes): static;
+
+    public function removeAttribute(string $key): static;
 
     public function addClass(string ...$classes): static;
 

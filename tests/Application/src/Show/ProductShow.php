@@ -63,9 +63,9 @@ final class ProductShow
                 SideNavDivider::create('secret')->setLabel('Secret'),
                 SideNavItem::create('sensitive_data')->setLabel('Sensitive data')->withChildren(
                     Card::create('sensitive_card')->setLabel('Sensitive examples')->withChildren(
-                        SensitiveField::create('price')->setLabel('Blurred price (hover to reveal)')->blur('8px'),
-                        SensitiveField::create('websiteUrl')->setLabel('Masked URL (last 4 visible)')->mask('●', 4),
-                        SensitiveField::create('status')->setLabel('Fully masked status')->mask(),
+                        SensitiveField::create('price')->setLabel('Blurred price (hover to reveal)')->setBlurred('8px'),
+                        SensitiveField::create('websiteUrl')->setLabel('Masked URL (last 4 visible)')->setMasked('●', 4),
+                        SensitiveField::create('status')->setLabel('Fully masked status')->setMasked(),
                     ),
                 ),
             ),
@@ -73,7 +73,7 @@ final class ProductShow
                 Tab::create('relations')->setLabel('Relationships')->withChildren($this->relations()),
                 Tab::create('details_table')->setLabel('Details table')->withChildren(
                     DetailsTable::create('properties')
-                        ->add('name', 'statusEnum', 'isPublished', 'publishedAt')
+                        ->withFields('name', 'statusEnum', 'isPublished', 'publishedAt')
                         ->withChildren(
                             NumberField::create('price')->setDecimals(2)->setSuffix(' €'),
                             StatusField::create('status')->setAnimated()->setColorMapping(self::STATUS_COLORS),
@@ -82,7 +82,7 @@ final class ProductShow
                         ),
                 ),
                 Tab::create('datagrid')->setLabel('Datagrid')->withChildren(
-                    Datagrid::create('properties_grid')->add('name', 'price', 'status', 'publishedAt', 'category'),
+                    Datagrid::create('properties_grid')->withFields('name', 'price', 'status', 'publishedAt', 'category'),
                 ),
                 Tab::create('custom_twig')->setLabel('Custom Twig & hooks')->withChildren(
                     Template::create('custom_card')
@@ -101,7 +101,7 @@ final class ProductShow
             Column::create('left')->setWidth(6)->withChildren(
                 Card::create('identity')
                     ->setLabel('Identity')
-                    ->add('name', 'price', 'publishedAt'), // guessed from the Doctrine mapping
+                    ->withFields('name', 'price', 'publishedAt'), // guessed from the Doctrine mapping
             ),
             Column::create(6)->withChildren(
                 Card::create('status_card')->setLabel('Status & progress')->withChildren(
@@ -142,7 +142,7 @@ final class ProductShow
                 ),
                 Card::create('icons')->setLabel('Icons')->withChildren(
                     IconField::create('icon')->setLabel('Icon (icon set of the theme)'),
-                    IconField::create('logo')->setLabel('Inline SVG')->setAllowSvg(),
+                    IconField::create('logo')->setLabel('Inline SVG')->setSvgAllowed(),
                 ),
             ),
         );

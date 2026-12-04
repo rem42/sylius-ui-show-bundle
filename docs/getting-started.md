@@ -61,7 +61,7 @@ final class BookShow
                 Column::create(4)->withChildren(
                     Card::create('dates')
                         ->withChildren(DateTimeField::create('createdAt')->setFormat('d/m/Y'))
-                        ->add('updatedAt'), // the field type is guessed
+                        ->withFields('updatedAt'), // the field type is guessed
                 ),
             ),
         );

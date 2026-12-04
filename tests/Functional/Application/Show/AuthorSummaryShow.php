@@ -17,6 +17,6 @@ final class AuthorSummaryShow
 {
     public function __invoke(ShowBuilder $show, Author $author): void
     {
-        $show->withChildren(Card::create('summary')->setLabel('Summary')->add('name'));
+        $show->withChildren(Card::create('summary')->setLabel('Summary')->withFields('name'));
     }
 }

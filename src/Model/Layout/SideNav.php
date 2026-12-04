@@ -20,4 +20,13 @@ class SideNav extends CompositeElement
     {
         return $this->addChild($item);
     }
+
+    public function withItems(SideNavItem|SideNavDivider ...$items): static
+    {
+        foreach ($items as $item) {
+            $this->addItem($item);
+        }
+
+        return $this;
+    }
 }

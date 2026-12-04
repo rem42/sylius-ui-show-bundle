@@ -38,10 +38,10 @@ Use `setLabel(false)` to render the bare value.
 | `StatusField`      | `status`      | `setColorMapping([value => color])`, `setAnimated()`.                                                              |
 | `ProgressField`    | `progress`    | `setMax(int\|float)` (default 100), `setColor(?Color)`.                                                           |
 | `ImageField`       | `image`       | `setShape(square\|rounded\|circle)`, `setSize(xs\|sm\|md\|lg\|xl)`, `setLightbox()`, `setBasePath(?string)`.        |
-| `IconField`        | `icon`        | Renders `<i class="{value}">`. `setAllowSvg()` outputs raw `<svg>` values (**not escaped**: trusted data only).     |
+| `IconField`        | `icon`        | Renders `<i class="{value}">`. `setSvgAllowed()` outputs raw `<svg>` values (**not escaped**: trusted data only).     |
 | `UrlField`         | `url`         | `setNewTab()`, `setLabelProperty(path)`. `javascript:`/`data:`/`vbscript:` URLs are rendered as text.                |
 | `FileField`        | `file`        | Same as `UrlField`, rendered as a download button.                                                                 |
-| `SensitiveField`   | `sensitive`   | `blur(radius = '5px')` (revealed on hover/focus, default) or `mask(char = '*', visible = 0)`.                      |
+| `SensitiveField`   | `sensitive`   | `setBlurred(radius = '5px')` (revealed on hover/focus, default) or `setMasked(maskCharacter = '*', visibleCharacters = 0)`.|
 | `TwigField`        | `twig`        | Renders the value with your template (required): `TwigField::create('stock')->setTemplate('admin/stock.html.twig')`. |
 
 Colors are semantic, so that every theme can render them: `Rem42\SyliusUiShow\Model\Color` cases or their values
@@ -69,7 +69,7 @@ CollectionField::create('items')->withColumns(
     NumberField::create('total')->setDecimals(2)->setSuffix(' €'),
 );
 
-SensitiveField::create('iban')->mask('•', 4);
+SensitiveField::create('iban')->setMasked('•', 4);
 ```
 
 ## Custom value template

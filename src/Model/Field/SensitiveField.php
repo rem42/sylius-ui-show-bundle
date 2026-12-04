@@ -20,17 +20,42 @@ class SensitiveField extends AbstractField
         return 'sensitive';
     }
 
-    public function blur(string $radius = '5px'): static
+    /**
+     * Blurs the value until it is hovered or focused.
+     */
+    public function setBlurred(string $radius = '5px'): static
     {
-        return $this->addOptions(['mode' => self::MODE_BLUR, 'blur_radius' => $radius]);
+        return $this->withOptions(['mode' => self::MODE_BLUR, 'blur_radius' => $radius]);
     }
 
     /**
-     * @param int $visible number of trailing characters left visible
+     * Replaces the value with a character.
+     *
+     * @param int $visibleCharacters number of trailing characters left visible
+     */
+    public function setMasked(string $maskCharacter = '*', int $visibleCharacters = 0): static
+    {
+        return $this->withOptions(['mode' => self::MODE_MASK, 'char' => $maskCharacter, 'visible' => $visibleCharacters]);
+    }
+
+    /**
+     * @deprecated since 1.1, use {@see setBlurred()} instead
+     */
+    public function blur(string $radius = '5px'): static
+    {
+        trigger_deprecation('rem42/sylius-ui-show-bundle', '1.1', 'Method "%s()" is deprecated, use "%s::setBlurred()" instead.', __METHOD__, static::class);
+
+        return $this->setBlurred($radius);
+    }
+
+    /**
+     * @deprecated since 1.1, use {@see setMasked()} instead
      */
     public function mask(string $char = '*', int $visible = 0): static
     {
-        return $this->addOptions(['mode' => self::MODE_MASK, 'char' => $char, 'visible' => $visible]);
+        trigger_deprecation('rem42/sylius-ui-show-bundle', '1.1', 'Method "%s()" is deprecated, use "%s::setMasked()" instead.', __METHOD__, static::class);
+
+        return $this->setMasked($char, $visible);
     }
 
     public function getMode(): string
@@ -47,17 +72,50 @@ class SensitiveField extends AbstractField
         return \is_string($radius) ? $radius : '5px';
     }
 
-    public function getChar(): string
+    public function isBlurred(): bool
+    {
+        return self::MODE_BLUR === $this->getMode();
+    }
+
+    public function isMasked(): bool
+    {
+        return self::MODE_MASK === $this->getMode();
+    }
+
+    public function getMaskCharacter(): string
     {
         $char = $this->getOption('char');
 
         return \is_string($char) ? $char : '*';
     }
 
-    public function getVisible(): int
+    /**
+     * Number of trailing characters left visible by the mask.
+     */
+    public function getVisibleCharacters(): int
     {
         $visible = $this->getOption('visible');
 
         return \is_int($visible) ? max(0, $visible) : 0;
+    }
+
+    /**
+     * @deprecated since 1.1, use {@see getMaskCharacter()} instead
+     */
+    public function getChar(): string
+    {
+        trigger_deprecation('rem42/sylius-ui-show-bundle', '1.1', 'Method "%s()" is deprecated, use "%s::getMaskCharacter()" instead.', __METHOD__, static::class);
+
+        return $this->getMaskCharacter();
+    }
+
+    /**
+     * @deprecated since 1.1, use {@see getVisibleCharacters()} instead
+     */
+    public function getVisible(): int
+    {
+        trigger_deprecation('rem42/sylius-ui-show-bundle', '1.1', 'Method "%s()" is deprecated, use "%s::getVisibleCharacters()" instead.', __METHOD__, static::class);
+
+        return $this->getVisibleCharacters();
     }
 }

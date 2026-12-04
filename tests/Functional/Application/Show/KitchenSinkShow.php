@@ -47,7 +47,7 @@ final class KitchenSinkShow
                         IconField::create('icon')->setPath('name')->setLabel('Icon'),
                         UrlField::create('url')->setPath('name')->setLabel('Url')->setNewTab(),
                         FileField::create('file')->setPath('name')->setLabel('File'),
-                        SensitiveField::create('secret')->setPath('name')->setLabel('Secret')->blur('3px'),
+                        SensitiveField::create('secret')->setPath('name')->setLabel('Secret')->setBlurred('3px'),
                         TwigField::create('custom')->setPath('name')->setLabel('Custom')->setTemplate('custom_field.html.twig'),
                         StringField::create('missing')->setPath('unknown?')->setLabel('Missing')->setEnabled(false),
                     ),

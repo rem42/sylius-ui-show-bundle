@@ -19,6 +19,11 @@ use Rem42\SyliusUiShow\Model\Field\StringField;
 use Rem42\SyliusUiShow\Model\Layout\Card;
 use Rem42\SyliusUiShow\Model\Layout\Column;
 use Rem42\SyliusUiShow\Model\Layout\Section;
+use Rem42\SyliusUiShow\Model\Layout\SideNav;
+use Rem42\SyliusUiShow\Model\Layout\SideNavDivider;
+use Rem42\SyliusUiShow\Model\Layout\SideNavItem;
+use Rem42\SyliusUiShow\Model\Layout\Tab;
+use Rem42\SyliusUiShow\Model\Layout\Tabs;
 
 /**
  * @internal
@@ -55,17 +60,54 @@ final class ElementTest extends TestCase
         self::assertSame(['a', 'b', 'c', 'd'], array_keys($card->getAllChildren()));
     }
 
-    public function testAddCreatesAutoFields(): void
+    public function testWithFieldsCreatesAutoFieldsFromNames(): void
     {
-        $card = Card::create('card')->add('name', 'createdAt');
+        $card = Card::create('card')->withFields('name', StringField::create('title'), 'createdAt');
+
+        self::assertSame(['name', 'title', 'createdAt'], array_keys($card->getAllChildren()));
+        self::assertInstanceOf(AutoField::class, $card->getChild('name'));
+        self::assertInstanceOf(StringField::class, $card->getChild('title'));
+        self::assertInstanceOf(AutoField::class, $card->getChild('createdAt'));
+    }
+
+    public function testAddFieldAcceptsANameOrAField(): void
+    {
+        $card = Card::create('card')->addField('name')->addField(StringField::create('title'));
 
         self::assertInstanceOf(AutoField::class, $card->getChild('name'));
-        self::assertInstanceOf(AutoField::class, $card->getChild('createdAt'));
+        self::assertInstanceOf(StringField::class, $card->getChild('title'));
+    }
+
+    public function testOptionsCanBeMergedReplacedAndRemoved(): void
+    {
+        $field = StringField::create('name', ['a' => 1])->withOptions(['b' => 2]);
+
+        self::assertSame(['a' => 1, 'b' => 2], $field->getOptions());
+        self::assertSame(['a' => 1], $field->removeOption('b')->getOptions());
+        self::assertSame(['c' => 3], $field->setOptions(['c' => 3])->getOptions());
+    }
+
+    public function testAttributesCanBeMergedReplacedAndRemoved(): void
+    {
+        $card = Card::create('card')->setAttribute('id', 'x')->withAttributes(['data-foo' => 'bar']);
+
+        self::assertSame(['id' => 'x', 'data-foo' => 'bar'], $card->getAttributes());
+        self::assertSame(['id' => 'x'], $card->removeAttribute('data-foo')->getAttributes());
+        self::assertSame(['title' => 't'], $card->setAttributes(['title' => 't'])->getAttributes());
+    }
+
+    public function testTypedChildrenHelpers(): void
+    {
+        $tabs = Tabs::create('tabs')->withTabs(Tab::create('a'), Tab::create('b'));
+        $nav = SideNav::create('nav')->withItems(SideNavItem::create('a'), SideNavDivider::create('sep'), SideNavItem::create('b'));
+
+        self::assertSame(['a', 'b'], array_keys($tabs->getChildren()));
+        self::assertSame(['a', 'sep', 'b'], array_keys($nav->getChildren()));
     }
 
     public function testReplaceChildKeepsThePosition(): void
     {
-        $card = Card::create('card')->add('a', 'b', 'c')->replaceChild('b', StringField::create('x'));
+        $card = Card::create('card')->withFields('a', 'b', 'c')->replaceChild('b', StringField::create('x'));
 
         self::assertSame(['a', 'x', 'c'], array_keys($card->getAllChildren()));
     }
@@ -74,7 +116,7 @@ final class ElementTest extends TestCase
     {
         $show = ShowBuilder::create('show')->withChildren(
             Section::create('main')->withChildren(
-                Column::create('left')->withChildren(Card::create('card')->add('name')),
+                Column::create('left')->withChildren(Card::create('card')->withFields('name')),
             ),
         );
 
@@ -139,12 +181,16 @@ final class ElementTest extends TestCase
 
         self::assertSame(SensitiveField::MODE_BLUR, $field->getMode());
         self::assertSame('5px', $field->getBlurRadius());
+        self::assertTrue($field->isBlurred());
+        self::assertSame('8px', $field->setBlurred('8px')->getBlurRadius());
 
-        $field->mask('•', 4);
+        $field->setMasked('•', 4);
 
         self::assertSame(SensitiveField::MODE_MASK, $field->getMode());
-        self::assertSame('•', $field->getChar());
-        self::assertSame(4, $field->getVisible());
+        self::assertSame('•', $field->getMaskCharacter());
+        self::assertSame(4, $field->getVisibleCharacters());
+        self::assertTrue($field->isMasked());
+        self::assertFalse($field->isBlurred());
     }
 
     public function testMergeStateFromCopiesPresentation(): void

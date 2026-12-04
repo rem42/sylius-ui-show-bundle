@@ -125,8 +125,8 @@ final class FieldGuesserTest extends TestCase
     public function testAutoFieldResolverReplacesAutoFieldsRecursively(): void
     {
         $card = Card::create('root')->withChildren(
-            Card::create('nested')->add('enabled')->withChildren(StringField::create('kept')),
-        )->add('createdAt', 'unknown', 'parent.name');
+            Card::create('nested')->withFields('enabled')->withChildren(StringField::create('kept')),
+        )->withFields('createdAt', 'unknown', 'parent.name');
 
         $card->getChild('createdAt')?->setLabel('Created');
 

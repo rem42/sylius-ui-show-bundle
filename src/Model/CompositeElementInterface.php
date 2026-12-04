@@ -11,7 +11,17 @@ interface CompositeElementInterface extends ElementInterface
     public function withChildren(ElementInterface ...$elements): static;
 
     /**
-     * Adds fields whose type will be guessed from the resource metadata.
+     * Adds a field; a field given by its name has its type guessed from the resource metadata.
+     */
+    public function addField(FieldInterface|string $field): static;
+
+    /**
+     * Adds fields; fields given by their name have their type guessed from the resource metadata.
+     */
+    public function withFields(FieldInterface|string ...$fields): static;
+
+    /**
+     * @deprecated since 1.1, use {@see withFields()} instead
      */
     public function add(string ...$names): static;
 

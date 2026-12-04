@@ -17,6 +17,6 @@ final class EbookShow
 {
     public function __invoke(ShowBuilder $show, Book $book): void
     {
-        $show->withChildren(Card::create('compact')->setLabel('Compact')->add('title'));
+        $show->withChildren(Card::create('compact')->setLabel('Compact')->withFields('title'));
     }
 }
