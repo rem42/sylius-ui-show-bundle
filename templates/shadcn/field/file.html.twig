@@ -1,6 +1,4 @@
-{%- if value is null or value is same as('') -%}
-    {{ include('@Rem42SyliusUiShow/shadcn/field/_empty.html.twig') }}
-{%- elseif value matches '/^\\s*(javascript|data|vbscript):/i' -%}
+{%- if value matches '/^\\s*(javascript|data|vbscript):/i' -%}
     {{ value }}
 {%- else -%}
     {%- set file_label = field.labelProperty ? rem42_sylius_ui_show_value(resource, field.labelProperty) : value|split('/')|last -%}

@@ -1,6 +1,4 @@
-{%- if value is null or value is empty -%}
-    <div class="text-secondary">{{ field.emptyMessage|trans }}</div>
-{%- elseif field.columns is empty -%}
+{%- if field.columns is empty -%}
     <ul class="list-unstyled mb-0">
         {%- for item in value -%}
             <li>{{ item|rem42_sylius_ui_show_string }}</li>

@@ -13,14 +13,19 @@ Unreachable paths (e.g. `customer.email` when there is no customer) render the *
 see `setEmptyValue()`) instead of throwing.
 
 When rendered outside of a `DetailsTable` or a `Datagrid`, a field is wrapped with its label (`field_row` template).
-Use `setLabel(false)` to render the bare value.
+Use `setLabel(false)` to render the bare value. Attributes (`addClass()`, `setAttribute()`) go on the row, or on a
+`<div>` around the value when there is no row.
+
+Empty values never reach the field template: `FieldInterface::isEmpty($value)` decides (null, `''` and empty iterables by
+default; only `null` for `BooleanField`; never for `TwigField`, whose template renders its own empty state), and the
+theme's `empty` template renders the translated `getEmptyValue()`.
 
 ## Common API
 
 | Method                         | Description                                                                   |
 |--------------------------------|-------------------------------------------------------------------------------|
 | `setPath(string $path)`        | Property path, defaults to the name. `.` targets the resource itself.         |
-| `setEmptyValue(string $value)` | Text displayed for `null`/empty values (default `-`).                         |
+| `setEmptyValue(string $value)` | Text (or translation key) displayed for empty values (default `-`).           |
 | + every [element method](show-definitions.md#using-the-builder) (`setLabel`, `setTemplate`, `setPriority`...). | |
 
 ## Available fields
@@ -33,7 +38,7 @@ Use `setLabel(false)` to render the bare value.
 | `DateTimeField`    | `datetime`    | `setFormat(string)` (default `Y-m-d H:i:s`), `setTimezone(?string)`.                                               |
 | `EnumField`        | `enum`        | `setChoices([value => label])`, `setTranslatable()`, `setBadge(bool\|[value => color])`.                           |
 | `AssociationField` | `association` | `setDisplayMode(link\|list\|inline\|badge)`, `setLabelProperty(path)`, `setRoute(name, [param => path])`, `setBadgeColor()`. |
-| `CollectionField`  | `collection`  | `withColumns(FieldInterface ...)` — renders a table, each column being a field resolved against every item. `setEmptyMessage()`. |
+| `CollectionField`  | `collection`  | `withColumns(FieldInterface ...)` — renders a table, each column being a field resolved against every item. `setEmptyValue()` defaults to `sylius.ui.no_results_to_display`. |
 | `BadgeField`       | `badge`       | `setColorMapping([value => color])`, `setDefaultColor()`, `setOutline()`, `setPill()`. Iterable values render one badge per item. |
 | `StatusField`      | `status`      | `setColorMapping([value => color])`, `setAnimated()`.                                                              |
 | `ProgressField`    | `progress`    | `setMax(int\|float)` (default 100), `setColor(?Color)`.                                                           |

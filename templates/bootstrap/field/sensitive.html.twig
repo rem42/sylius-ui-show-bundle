@@ -1,6 +1,4 @@
-{%- if value is null or value is same as('') -%}
-    {{ include('@Rem42SyliusUiShow/bootstrap/field/_empty.html.twig') }}
-{%- elseif field.masked -%}
+{%- if field.masked -%}
     {%- set text = value|rem42_sylius_ui_show_string -%}
     {%- set visible = min(field.visibleCharacters, text|length) -%}
     {%- set hidden = text|length - visible -%}

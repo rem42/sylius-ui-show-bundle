@@ -39,13 +39,22 @@ final class TwigShowRenderer implements ShowRendererInterface
             return $this->twig->render($this->templateResolver->resolve($element), $context);
         }
 
+        $value = $this->valueAccessor->getValue($resource, $element->getPath());
         $context['field'] = $element;
-        $context['value'] = $this->valueAccessor->getValue($resource, $element->getPath());
+        $context['value'] = $value;
 
-        $content = $this->twig->render($this->templateResolver->resolve($element), $context);
+        // The field template only renders a value: the empty state is the same for every field of a theme.
+        $template = $element->isEmpty($value)
+            ? $this->templateResolver->getTemplate(TemplateResolver::EMPTY)
+            : $this->templateResolver->resolve($element);
+
+        $content = $this->twig->render($template, $context);
 
         if (false === ($options['render_label'] ?? true) || false === $element->getLabel()) {
-            return $content;
+            // Without the row, the field attributes would be lost: they go on a wrapper instead.
+            return [] === $element->getAttributes()
+                ? $content
+                : sprintf('<div%s>%s</div>', HtmlAttributes::render($element), $content);
         }
 
         return $this->twig->render($this->templateResolver->getFieldRowTemplate(), array_merge($context, [

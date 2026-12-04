@@ -7,6 +7,8 @@ namespace Rem42\SyliusUiShow\Twig\Runtime;
 use Rem42\SyliusUiShow\Accessor\ValueAccessorInterface;
 use Rem42\SyliusUiShow\Factory\ShowFactoryInterface;
 use Rem42\SyliusUiShow\Model\ElementInterface;
+use Rem42\SyliusUiShow\Model\Value;
+use Rem42\SyliusUiShow\Renderer\HtmlAttributes;
 use Rem42\SyliusUiShow\Renderer\LabelGenerator;
 use Rem42\SyliusUiShow\Renderer\ShowRendererInterface;
 use Rem42\SyliusUiShow\Renderer\TemplateResolverInterface;
@@ -70,30 +72,7 @@ final class ShowRuntime implements RuntimeExtensionInterface
      */
     public function renderAttributes(ElementInterface $element, array $defaults = []): string
     {
-        $attributes = array_merge($defaults, $element->getAttributes());
-
-        $classes = trim(sprintf('%s %s', $this->stringify($defaults['class'] ?? ''), $this->stringify($element->getAttributes()['class'] ?? '')));
-        unset($attributes['class']);
-
-        if ('' !== $classes) {
-            $attributes = ['class' => $classes] + $attributes;
-        }
-
-        $html = '';
-
-        foreach ($attributes as $name => $value) {
-            if (null === $value || false === $value) {
-                continue;
-            }
-
-            $name = htmlspecialchars((string) $name, \ENT_QUOTES | \ENT_SUBSTITUTE, 'UTF-8');
-
-            $html .= true === $value
-                ? ' ' . $name
-                : sprintf(' %s="%s"', $name, htmlspecialchars($this->stringify($value), \ENT_QUOTES | \ENT_SUBSTITUTE, 'UTF-8'));
-        }
-
-        return $html;
+        return HtmlAttributes::render($element, $defaults);
     }
 
     /**
@@ -101,15 +80,6 @@ final class ShowRuntime implements RuntimeExtensionInterface
      */
     public function stringify(mixed $value, string $separator = ', '): string
     {
-        return match (true) {
-            null === $value => '',
-            \is_bool($value) => $value ? '1' : '0',
-            \is_scalar($value), $value instanceof \Stringable => (string) $value,
-            $value instanceof \BackedEnum => (string) $value->value,
-            $value instanceof \UnitEnum => $value->name,
-            $value instanceof \DateTimeInterface => $value->format(\DateTimeInterface::ATOM),
-            is_iterable($value) => implode($separator, array_map(fn (mixed $item): string => $this->stringify($item, $separator), iterator_to_array($value, false))),
-            default => get_debug_type($value),
-        };
+        return Value::toString($value, $separator);
     }
 }

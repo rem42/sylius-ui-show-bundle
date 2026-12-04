@@ -1,6 +1,4 @@
-{%- if value is null -%}
-    {{ include('@Rem42SyliusUiShow/bootstrap/field/_empty.html.twig') }}
-{%- elseif field.hasBadge -%}
+{%- if field.hasBadge -%}
     {%- if value -%}
         <span class="badge bg-success-lt">{{ 'sylius.ui.yes'|trans }}</span>
     {%- else -%}

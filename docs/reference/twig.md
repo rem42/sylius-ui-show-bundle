@@ -27,6 +27,7 @@ Templates are grouped by theme (`rem42_sylius_ui_show.theme`: `bootstrap` or `sh
 |--------------------|------------------------------------|
 | `show`             | `show.html.twig`                   |
 | `field_row`        | `field/_row.html.twig`             |
+| `empty`            | `field/_empty.html.twig` (value of a field whose value is empty) |
 | `card`             | `layout/card.html.twig`            |
 | `column`           | `layout/column.html.twig`          |
 | `datagrid`         | `layout/datagrid.html.twig`        |

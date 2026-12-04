@@ -1,5 +1,1 @@
-{%- if value is null or value is same as('') -%}
-    {{ include('@Rem42SyliusUiShow/bootstrap/field/_empty.html.twig') }}
-{%- else -%}
-    <time datetime="{{ value|date('c') }}">{{ value|date(field.format, field.timezone) }}</time>
-{%- endif -%}
+<time datetime="{{ value|date('c') }}">{{ value|date(field.format, field.timezone) }}</time>

@@ -14,7 +14,12 @@ interface FieldInterface extends ElementInterface
     public function setPath(string $path): static;
 
     /**
-     * Value displayed when the resolved value is null or empty.
+     * Whether the value is rendered by the "empty" template instead of the field template.
+     */
+    public function isEmpty(mixed $value): bool;
+
+    /**
+     * Value displayed when the value is empty (translated).
      */
     public function getEmptyValue(): string;
 

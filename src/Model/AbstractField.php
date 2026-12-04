@@ -20,6 +20,14 @@ abstract class AbstractField extends AbstractElement implements FieldInterface
         return $this->setOption('path', $path);
     }
 
+    /**
+     * Null, an empty string and an empty iterable are empty.
+     */
+    public function isEmpty(mixed $value): bool
+    {
+        return Value::isEmpty($value);
+    }
+
     public function getEmptyValue(): string
     {
         $emptyValue = $this->getOption('empty_value', '-');

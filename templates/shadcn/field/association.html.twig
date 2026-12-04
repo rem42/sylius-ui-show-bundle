@@ -12,9 +12,7 @@
 {%- endmacro -%}
 {%- import _self as association -%}
 
-{%- if value is null or value is empty -%}
-    {{ include('@Rem42SyliusUiShow/shadcn/field/_empty.html.twig') }}
-{%- elseif value is not iterable -%}
+{%- if value is not iterable -%}
     {{- association.item(field, value) -}}
 {%- elseif field.displayMode == 'list' -%}
     <ul class="flex flex-col gap-1">

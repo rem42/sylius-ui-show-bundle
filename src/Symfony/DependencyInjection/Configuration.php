@@ -12,8 +12,9 @@ final class Configuration implements ConfigurationInterface
 {
     /** Templates every theme must provide, relative to its directory. */
     public const TEMPLATES = [
-        // Rows
+        // Field envelope
         'field_row' => 'field/_row.html.twig',
+        'empty' => 'field/_empty.html.twig',
 
         // Layouts
         'show' => 'show.html.twig',

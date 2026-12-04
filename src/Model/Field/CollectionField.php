@@ -62,15 +62,11 @@ class CollectionField extends AbstractField
         return $this->columns;
     }
 
-    public function setEmptyMessage(string $message): static
+    /**
+     * Defaults to "sylius.ui.no_results_to_display" (translated).
+     */
+    public function getEmptyValue(): string
     {
-        return $this->setOption('empty_message', $message);
-    }
-
-    public function getEmptyMessage(): string
-    {
-        $message = $this->getOption('empty_message', 'sylius.ui.no_results_to_display');
-
-        return \is_string($message) ? $message : 'sylius.ui.no_results_to_display';
+        return $this->hasOption('empty_value') ? parent::getEmptyValue() : 'sylius.ui.no_results_to_display';
     }
 }

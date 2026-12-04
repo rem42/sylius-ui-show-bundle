@@ -10,6 +10,7 @@ rem42_sylius_ui_show:
     templates:
         card: 'admin/show/card.html.twig'
         field_row: 'admin/show/field_row.html.twig'   # wrapper "label + value" of fields
+        empty: 'admin/show/field_empty.html.twig'     # value of every field whose value is empty
 ```
 
 or a single element with `setTemplate()`:
@@ -104,7 +105,8 @@ rem42_sylius_ui_show:
 
 ```twig
 {# admin/show/field/money.html.twig #}
-{% if value is null %}{{ field.emptyValue }}{% else %}{{ (value / 100)|format_currency(field.currency) }}{% endif %}
+{#- Never called with an empty value: the "empty" template renders it (see FieldInterface::isEmpty()) -#}
+{{ (value / 100)|format_currency(field.currency) }}
 ```
 
 3. Use it: `MoneyField::create('total')->setCurrency('USD')`.

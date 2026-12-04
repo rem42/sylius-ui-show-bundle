@@ -11,6 +11,9 @@ final class TemplateResolver implements TemplateResolverInterface
 {
     public const FIELD_ROW = 'field_row';
 
+    /** Template of a field whose value is empty (see {@see \Rem42\SyliusUiShow\Model\FieldInterface::isEmpty()}). */
+    public const EMPTY = 'empty';
+
     /**
      * @param array<string, string> $templates element type => template
      */
