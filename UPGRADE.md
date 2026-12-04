@@ -21,6 +21,16 @@ The rules shared by both themes now live in the field classes; overridden field 
 - `EnumField::getBadge()` is removed: use `hasBadge()` and `getBadgeColor($value)`.
 - `StatusField` gains `setDefaultColor()` (default `secondary`, as before).
 
+### SideNavItem is replaced by Tab
+
+A pane of a `SideNav` is a (vertical) tab: `SideNavItem` is removed, use `Tab` (`SideNav::addItem(Tab|SideNavDivider)`).
+The `side_nav_item` template type is removed; a `side_nav_item` override must move to `tab`.
+
+```diff
+-SideNavItem::create('general')->withChildren(/* ... */)
++Tab::create('general')->withChildren(/* ... */)
+```
+
 ### Layout templates no longer compare type strings
 
 - `Section` and `Card` have `getColumns()`: children that are not a `Column` are wrapped in a full-width `Column`.

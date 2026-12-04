@@ -22,7 +22,7 @@ use Rem42\SyliusUiShow\Model\Field\UrlField;
 use Rem42\SyliusUiShow\Model\Layout\Datagrid;
 use Rem42\SyliusUiShow\Model\Layout\SideNav;
 use Rem42\SyliusUiShow\Model\Layout\SideNavDivider;
-use Rem42\SyliusUiShow\Model\Layout\SideNavItem;
+use Rem42\SyliusUiShow\Model\Layout\Tab;
 use Rem42\SyliusUiShow\Model\Layout\Template;
 use Tests\Rem42\SyliusUiShow\Functional\Application\Model\Author;
 
@@ -37,7 +37,7 @@ final class KitchenSinkShow
         $show->withChildren(
             SideNav::create('menu')->withChildren(
                 SideNavDivider::create('first_divider')->setLabel('Divider'),
-                SideNavItem::create('general')->setLabel('General')->withChildren(
+                Tab::create('general')->setLabel('General')->withChildren(
                     Datagrid::create('grid')->withChildren(
                         StringField::create('name')->setLabel('Name')->setMaxLength(3),
                         NumberField::create('id')->setLabel('Id')->setDecimals(2)->setPrefix('#'),
@@ -52,7 +52,7 @@ final class KitchenSinkShow
                         StringField::create('missing')->setPath('unknown?')->setLabel('Missing')->setEnabled(false),
                     ),
                 ),
-                SideNavItem::create('more')->setLabel('More')->withChildren(
+                Tab::create('more')->setLabel('More')->withChildren(
                     CollectionField::create('books')->setPath('books')->setLabel('Books')->withFields(
                         StringField::create('title')->setLabel('Book title'),
                     ),

@@ -32,7 +32,6 @@ use Rem42\SyliusUiShow\Model\Layout\Hook;
 use Rem42\SyliusUiShow\Model\Layout\Section;
 use Rem42\SyliusUiShow\Model\Layout\SideNav;
 use Rem42\SyliusUiShow\Model\Layout\SideNavDivider;
-use Rem42\SyliusUiShow\Model\Layout\SideNavItem;
 use Rem42\SyliusUiShow\Model\Layout\Tab;
 use Rem42\SyliusUiShow\Model\Layout\Tabs;
 use Rem42\SyliusUiShow\Model\Layout\Template;
@@ -49,9 +48,9 @@ final class ProductShow
     {
         $show->withChildren(
             SideNav::create('dashboard')->withChildren(
-                SideNavItem::create('main')->setLabel('Dashboard')->withChildren($this->dashboard()),
-                SideNavItem::create('fields')->setLabel('Texts, numbers & dates')->withChildren($this->fields()),
-                SideNavItem::create('details')->setLabel('Details & Links')->withChildren(
+                Tab::create('main')->setLabel('Dashboard')->withChildren($this->dashboard()),
+                Tab::create('fields')->setLabel('Texts, numbers & dates')->withChildren($this->fields()),
+                Tab::create('details')->setLabel('Details & Links')->withChildren(
                     Card::create('tags_card')->setLabel('Tags')->withChildren(
                         BadgeField::create('tags')->setPill()->setOutline()->setDefaultColor(Color::Primary),
                     ),
@@ -61,7 +60,7 @@ final class ProductShow
                     ),
                 ),
                 SideNavDivider::create('secret')->setLabel('Secret'),
-                SideNavItem::create('sensitive_data')->setLabel('Sensitive data')->withChildren(
+                Tab::create('sensitive_data')->setLabel('Sensitive data')->withChildren(
                     Card::create('sensitive_card')->setLabel('Sensitive examples')->withChildren(
                         SensitiveField::create('price')->setLabel('Blurred price (hover to reveal)')->setBlurred('8px'),
                         SensitiveField::create('websiteUrl')->setLabel('Masked URL (last 4 visible)')->setMasked('●', 4),

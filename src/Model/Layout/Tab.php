@@ -7,7 +7,7 @@ namespace Rem42\SyliusUiShow\Model\Layout;
 use Rem42\SyliusUiShow\Model\CompositeElement;
 
 /**
- * A single pane of a {@see Tabs} element.
+ * A single pane of a {@see Tabs} or {@see SideNav} element.
  */
 class Tab extends CompositeElement
 {

@@ -21,7 +21,6 @@ use Rem42\SyliusUiShow\Model\Layout\Column;
 use Rem42\SyliusUiShow\Model\Layout\Section;
 use Rem42\SyliusUiShow\Model\Layout\SideNav;
 use Rem42\SyliusUiShow\Model\Layout\SideNavDivider;
-use Rem42\SyliusUiShow\Model\Layout\SideNavItem;
 use Rem42\SyliusUiShow\Model\Layout\Tab;
 use Rem42\SyliusUiShow\Model\Layout\Tabs;
 
@@ -99,7 +98,7 @@ final class ElementTest extends TestCase
     public function testTypedChildrenHelpers(): void
     {
         $tabs = Tabs::create('tabs')->withTabs(Tab::create('a'), Tab::create('b'));
-        $nav = SideNav::create('nav')->withItems(SideNavItem::create('a'), SideNavDivider::create('sep'), SideNavItem::create('b'));
+        $nav = SideNav::create('nav')->withItems(Tab::create('a'), SideNavDivider::create('sep'), Tab::create('b'));
 
         self::assertSame(['a', 'b'], array_keys($tabs->getChildren()));
         self::assertSame(['a', 'sep', 'b'], array_keys($nav->getChildren()));

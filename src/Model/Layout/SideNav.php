@@ -8,7 +8,7 @@ use Rem42\SyliusUiShow\Model\CompositeElement;
 use Rem42\SyliusUiShow\Model\ElementInterface;
 
 /**
- * A vertical navigation switching between {@see SideNavItem} panes, optionally separated by {@see SideNavDivider}s.
+ * Vertical tabs: a navigation switching between {@see Tab} panes, optionally separated by {@see SideNavDivider}s.
  */
 class SideNav extends CompositeElement
 {
@@ -32,12 +32,12 @@ class SideNav extends CompositeElement
         return $child instanceof SideNavDivider;
     }
 
-    public function addItem(SideNavItem|SideNavDivider $item): static
+    public function addItem(Tab|SideNavDivider $item): static
     {
         return $this->addChild($item);
     }
 
-    public function withItems(SideNavItem|SideNavDivider ...$items): static
+    public function withItems(Tab|SideNavDivider ...$items): static
     {
         foreach ($items as $item) {
             $this->addItem($item);

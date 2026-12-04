@@ -35,7 +35,7 @@ Templates are grouped by theme (`rem42_sylius_ui_show.theme`: `bootstrap` or `sh
 | `hook`             | `layout/hook.html.twig`            |
 | `section`          | `layout/section.html.twig`         |
 | `side_nav`         | `layout/side_nav.html.twig`        |
-| `side_nav_item`, `tab` | `layout/children.html.twig`    |
+| `tab`              | `layout/children.html.twig`        |
 | `side_nav_divider` | `layout/side_nav_divider.html.twig` |
 | `tabs`             | `layout/tabs.html.twig`            |
 | `twig_hooks`       | `integration/twig_hooks.html.twig` (page wrapper of the Twig Hooks integration) |

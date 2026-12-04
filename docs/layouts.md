@@ -9,8 +9,7 @@ Layout elements live in `Rem42\SyliusUiShow\Model\Layout` and can be nested free
 | `Column`       | `column`            | Responsive `.col-12 .col-{breakpoint}-{width}`.                           |
 | `Card`         | `card`              | Tabler card with an optional header. Children are rendered in its body.   |
 | `Tabs` / `Tab` | `tabs` / `tab`      | Bootstrap tabs inside a card.                                             |
-| `SideNav`      | `side_nav`          | Vertical list-group navigation switching panes (`SideNavItem`).           |
-| `SideNavItem`  | `side_nav_item`     | A pane of a `SideNav`.                                                    |
+| `SideNav`      | `side_nav`          | Vertical tabs: a navigation switching `Tab` panes.                        |
 | `SideNavDivider` | `side_nav_divider` | A labelled separator in a `SideNav`.                                     |
 | `DetailsTable` | `details_table`     | Key/value table: label in `<th>`, value in `<td>`.                        |
 | `Datagrid`     | `datagrid`          | Tabler `.datagrid`: responsive grid of title/value pairs.                 |
@@ -62,13 +61,13 @@ Tabs::create('details')->withChildren(
 
 ```php
 SideNav::create('menu')->withChildren(
-    SideNavItem::create('general')->withChildren(/* ... */),
+    Tab::create('general')->withChildren(/* ... */),
     SideNavDivider::create('advanced')->setLabel('app.ui.advanced'),
-    SideNavItem::create('seo')->withChildren(/* ... */),
+    Tab::create('seo')->withChildren(/* ... */),
 );
 ```
 
-`SideNav::withItems(SideNavItem|SideNavDivider ...$items)` / `addItem()` are typed alternatives to `withChildren()` / `addChild()`.
+`SideNav::withItems(Tab|SideNavDivider ...$items)` / `addItem()` are typed alternatives to `withChildren()` / `addChild()`.
 
 The navigation is sticky on large screens; the first item is active.
 

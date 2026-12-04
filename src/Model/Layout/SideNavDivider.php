@@ -7,7 +7,7 @@ namespace Rem42\SyliusUiShow\Model\Layout;
 use Rem42\SyliusUiShow\Model\AbstractElement;
 
 /**
- * A labelled separator between {@see SideNavItem} entries.
+ * A labelled separator between the {@see Tab}s of a {@see SideNav}.
  */
 class SideNavDivider extends AbstractElement
 {

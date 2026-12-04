@@ -25,7 +25,6 @@ final class Configuration implements ConfigurationInterface
         'hook' => 'layout/hook.html.twig',
         'section' => 'layout/section.html.twig',
         'side_nav' => 'layout/side_nav.html.twig',
-        'side_nav_item' => 'layout/children.html.twig',
         'side_nav_divider' => 'layout/side_nav_divider.html.twig',
         'tab' => 'layout/children.html.twig',
         'tabs' => 'layout/tabs.html.twig',
