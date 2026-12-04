@@ -53,7 +53,7 @@ final class KitchenSinkShow
                     ),
                 ),
                 SideNavItem::create('more')->setLabel('More')->withChildren(
-                    CollectionField::create('books')->setPath('books')->setLabel('Books')->withColumns(
+                    CollectionField::create('books')->setPath('books')->setLabel('Books')->withFields(
                         StringField::create('title')->setLabel('Book title'),
                     ),
                     AssociationField::create('friends')->setPath('books')->setLabel('Friends')->setDisplayMode(AssociationField::MODE_BADGE)->setLabelProperty('title'),

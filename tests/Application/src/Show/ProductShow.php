@@ -176,7 +176,7 @@ final class ProductShow
             ),
             Column::create(12)->withChildren(
                 Card::create('variants_table')->setLabel('Variants as table')->withChildren(
-                    CollectionField::create('variants')->setLabel(false)->withColumns(
+                    CollectionField::create('variants')->setLabel(false)->withFields(
                         StringField::create('name')->setLabel('Variant name'),
                         StringField::create('product')->setPath('product.name')->setLabel('Parent product'),
                     ),

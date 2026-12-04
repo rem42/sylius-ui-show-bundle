@@ -14,6 +14,7 @@ use Rem42\SyliusUiShow\Guesser\NameFieldGuesser;
 use Rem42\SyliusUiShow\Guesser\PropertyInfoFieldGuesser;
 use Rem42\SyliusUiShow\Model\Field\AssociationField;
 use Rem42\SyliusUiShow\Model\Field\BooleanField;
+use Rem42\SyliusUiShow\Model\Field\CollectionField;
 use Rem42\SyliusUiShow\Model\Field\DateTimeField;
 use Rem42\SyliusUiShow\Model\Field\EnumField;
 use Rem42\SyliusUiShow\Model\Field\ImageField;
@@ -22,6 +23,8 @@ use Rem42\SyliusUiShow\Model\Field\StringField;
 use Rem42\SyliusUiShow\Model\Field\UrlField;
 use Rem42\SyliusUiShow\Model\Layout\Card;
 use Symfony\Component\PropertyInfo\Extractor\ReflectionExtractor;
+use Symfony\Component\PropertyInfo\PropertyTypeExtractorInterface;
+use Symfony\Component\TypeInfo\Type;
 
 /**
  * @internal
@@ -143,6 +146,64 @@ final class FieldGuesserTest extends TestCase
         self::assertInstanceOf(StringField::class, $card->getChild('unknown'));
         self::assertInstanceOf(StringField::class, $card->getChild('parent.name'));
     }
+
+    public function testCollectionColumnsAreGuessedFromTheItemClass(): void
+    {
+        $card = Card::create('root')->withChildren(
+            CollectionField::create('children')->setItemClass(GuessedResource::class)->withFields('enabled', 'createdAt'),
+        );
+
+        $this->resolver()->resolve($card, GuessedParent::class);
+
+        $collection = $card->getChild('children');
+        self::assertInstanceOf(CollectionField::class, $collection);
+        self::assertInstanceOf(BooleanField::class, $collection->getChild('enabled'));
+        self::assertInstanceOf(DateTimeField::class, $collection->getChild('createdAt'));
+    }
+
+    public function testCollectionItemClassIsGuessedFromThePropertyType(): void
+    {
+        $typeExtractor = new class implements PropertyTypeExtractorInterface {
+            public function getType(string $class, string $property, array $context = []): ?Type
+            {
+                return 'children' === $property ? Type::nullable(Type::list(Type::object(GuessedResource::class))) : null;
+            }
+
+            public function getTypes(string $class, string $property, array $context = []): ?array
+            {
+                return null;
+            }
+        };
+
+        $card = Card::create('root')->withFields(CollectionField::create('children')->withFields('enabled'), 'unknown');
+
+        $this->resolver($typeExtractor)->resolve($card, GuessedParent::class);
+
+        self::assertInstanceOf(BooleanField::class, $card->find('children.enabled'));
+    }
+
+    public function testCollectionColumnsFallBackToStringsWithoutItemClass(): void
+    {
+        $card = Card::create('root')->withFields(CollectionField::create('children')->withFields('enabled'));
+
+        $this->resolver()->resolve($card, GuessedParent::class);
+
+        self::assertInstanceOf(StringField::class, $card->find('children.enabled'));
+    }
+
+    private function resolver(?PropertyTypeExtractorInterface $typeExtractor = null): AutoFieldResolver
+    {
+        return new AutoFieldResolver(new ChainFieldGuesser([
+            new PropertyInfoFieldGuesser(new ReflectionExtractor()),
+            new NameFieldGuesser(),
+        ]), $typeExtractor);
+    }
+}
+
+final class GuessedParent
+{
+    /** @var list<GuessedResource> */
+    public array $children = [];
 }
 
 enum GuessedState: string

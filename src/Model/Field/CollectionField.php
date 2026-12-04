@@ -5,61 +5,41 @@ declare(strict_types=1);
 namespace Rem42\SyliusUiShow\Model\Field;
 
 use Rem42\SyliusUiShow\Model\AbstractField;
-use Rem42\SyliusUiShow\Model\FieldInterface;
+use Rem42\SyliusUiShow\Model\ChildrenTrait;
+use Rem42\SyliusUiShow\Model\CompositeElementInterface;
 
 /**
- * Renders an iterable value as a table: each column is a field resolved against every item.
+ * Renders an iterable value as a table: each child field is a column, resolved against every item.
+ * Children given by name (withFields('name', 'price')) are guessed from the item class.
  */
-class CollectionField extends AbstractField
+class CollectionField extends AbstractField implements CompositeElementInterface
 {
-    /** @var array<string, FieldInterface> */
-    private array $columns = [];
+    use ChildrenTrait;
 
     public function getType(): string
     {
         return 'collection';
     }
 
-    public function addColumn(FieldInterface $column): static
+    /**
+     * Class of the items, used to guess the fields given by name. Defaults to the one found in the PHP types of the
+     * collection property (e.g. "@var Collection<int, Variant>").
+     *
+     * @param class-string|null $itemClass
+     */
+    public function setItemClass(?string $itemClass): static
     {
-        $this->columns[$column->getName()] = $column;
-
-        return $this;
-    }
-
-    public function withColumns(FieldInterface ...$columns): static
-    {
-        foreach ($columns as $column) {
-            $this->addColumn($column);
-        }
-
-        return $this;
-    }
-
-    public function removeColumn(string $name): static
-    {
-        unset($this->columns[$name]);
-
-        return $this;
+        return $this->setOption('item_class', $itemClass);
     }
 
     /**
-     * @return array<string, FieldInterface>
+     * @return class-string|null
      */
-    public function getColumns(): array
+    public function getItemClass(): ?string
     {
-        $columns = array_filter($this->columns, static fn (FieldInterface $column): bool => $column->isEnabled());
-        uasort($columns, static fn (FieldInterface $a, FieldInterface $b): int => $b->getPriority() <=> $a->getPriority());
+        $itemClass = $this->getOption('item_class');
 
-        return $columns;
-    }
-
-    /**
-     * @return array<string, FieldInterface>
-     */
-    public function getAllColumns(): array
-    {
-        return $this->columns;
+        return \is_string($itemClass) && class_exists($itemClass) ? $itemClass : null;
     }
 
     /**

@@ -38,7 +38,7 @@ theme's `empty` template renders the translated `getEmptyValue()`.
 | `DateTimeField`    | `datetime`    | `setFormat(string)` (default `Y-m-d H:i:s`), `setTimezone(?string)`.                                               |
 | `EnumField`        | `enum`        | `setChoices([value => label])`, `setTranslatable()`, `setBadge(bool\|[value => color])`.                           |
 | `AssociationField` | `association` | `setDisplayMode(link\|list\|inline\|badge)`, `setLabelProperty(path)`, `setRoute(name, [param => path])`, `setBadgeColor()`. |
-| `CollectionField`  | `collection`  | `withColumns(FieldInterface ...)` — renders a table, each column being a field resolved against every item. `setEmptyValue()` defaults to `sylius.ui.no_results_to_display`. |
+| `CollectionField`  | `collection`  | `withFields(FieldInterface\|string ...)` — renders a table, each column being a field resolved against every item. Fields given by name are guessed from the item class (`setItemClass()`, or the PHP type of the collection property). `setEmptyValue()` defaults to `sylius.ui.no_results_to_display`. |
 | `BadgeField`       | `badge`       | `setColorMapping([value => color])`, `setDefaultColor()`, `setOutline()`, `setPill()`. Iterable values render one badge per item. |
 | `StatusField`      | `status`      | `setColorMapping([value => color])`, `setDefaultColor()` (default `secondary`), `setAnimated()`.                   |
 | `ProgressField`    | `progress`    | `setMax(int\|float)` (default 100), `setColor(?Color)`.                                                           |
@@ -68,11 +68,14 @@ AssociationField::create('taxons')
     ->setDisplayMode(AssociationField::MODE_BADGE)
     ->setLabelProperty('name');
 
-CollectionField::create('items')->withColumns(
+CollectionField::create('items')->withFields(
     StringField::create('productName')->setLabel('sylius.ui.product'),
     NumberField::create('quantity'),
     NumberField::create('total')->setDecimals(2)->setSuffix(' €'),
 );
+
+// Columns guessed from OrderItem (or from the "@var Collection<int, OrderItem>" type of Order::$items)
+CollectionField::create('items')->setItemClass(OrderItem::class)->withFields('productName', 'quantity', 'total');
 
 SensitiveField::create('iban')->setMasked('•', 4);
 ```

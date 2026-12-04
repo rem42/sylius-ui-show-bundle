@@ -21,6 +21,22 @@ The rules shared by both themes now live in the field classes; overridden field 
 - `EnumField::getBadge()` is removed: use `hasBadge()` and `getBadgeColor($value)`.
 - `StatusField` gains `setDefaultColor()` (default `secondary`, as before).
 
+### CollectionField columns are children
+
+`CollectionField` implements `CompositeElementInterface`: its columns are ordinary children, so columns given by name
+are guessed, against the item class (`setItemClass()`, or the PHP type of the collection property).
+
+| Removed                               | Replacement                                    |
+|---------------------------------------|------------------------------------------------|
+| `CollectionField::addColumn($field)`  | `addField($field)` (also accepts a field name) |
+| `CollectionField::withColumns(...)`   | `withFields(...)` (also accepts field names)   |
+| `CollectionField::removeColumn($name)`| `removeChild($name)`                           |
+| `CollectionField::getColumns()`       | `getChildren()` (`field.children` in Twig)     |
+| `CollectionField::getAllColumns()`    | `getAllChildren()`                             |
+
+`AutoFieldResolverInterface::resolve()` accepts a `null` class (fields given by name then become `StringField`).
+`CompositeElement`'s implementation moved to `ChildrenTrait`.
+
 ### Field envelope: empty state and attributes
 
 - Field templates are no longer rendered for empty values. `FieldInterface::isEmpty($value)` decides (null, `''` and

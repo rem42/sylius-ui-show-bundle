@@ -29,7 +29,10 @@ return static function (ContainerConfigurator $configurator): void {
     ;
 
     $services->set('rem42_sylius_ui_show.auto_field_resolver', AutoFieldResolver::class)
-        ->args([service('rem42_sylius_ui_show.field_guesser')])
+        ->args([
+            service('rem42_sylius_ui_show.field_guesser'),
+            service('property_info')->nullOnInvalid(),
+        ])
     ;
     $services->alias(AutoFieldResolverInterface::class, 'rem42_sylius_ui_show.auto_field_resolver');
 };
