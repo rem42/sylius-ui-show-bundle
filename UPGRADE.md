@@ -21,6 +21,14 @@ The rules shared by both themes now live in the field classes; overridden field 
 - `EnumField::getBadge()` is removed: use `hasBadge()` and `getBadgeColor($value)`.
 - `StatusField` gains `setDefaultColor()` (default `secondary`, as before).
 
+### Layout templates no longer compare type strings
+
+- `Section` and `Card` have `getColumns()`: children that are not a `Column` are wrapped in a full-width `Column`.
+  Custom `section`/`card` templates should iterate `element.columns` instead of testing `child.type == 'column'`.
+  In the `shadcn` theme, such children now get the column classes (`col-span-12 min-w-0 flex flex-col gap-4`).
+- `SideNav` has `getPanes()` and `isDivider($child)`: custom `side_nav` templates should use them instead of testing
+  `item.type == 'side_nav_divider'`.
+
 ### CollectionField columns are children
 
 `CollectionField` implements `CompositeElementInterface`: its columns are ordinary children, so columns given by name

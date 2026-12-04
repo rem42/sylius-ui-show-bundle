@@ -7,10 +7,12 @@ namespace Rem42\SyliusUiShow\Model\Layout;
 use Rem42\SyliusUiShow\Model\CompositeElement;
 
 /**
- * A card with an optional header. Children are rendered in its body.
+ * A card with an optional header. Children are rendered in its body, on a 12 columns grid (see {@see Column}).
  */
 class Card extends CompositeElement
 {
+    use GridTrait;
+
     public function getType(): string
     {
         return 'card';

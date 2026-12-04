@@ -30,6 +30,9 @@ Section::create('main')->withChildren(
 * `setBreakpoint(string)` — breakpoint from which the width applies (default `md`: full width on phones). Use `''` to
   apply the width on every screen size (`col-8`).
 
+`Section` and `Card` lay their children out on the grid: `getColumns()` returns them as columns, a child that is not a
+`Column` being wrapped in a full-width one. Custom `section`/`card` templates iterate `element.columns`.
+
 ## Card
 
 ```php

@@ -46,8 +46,8 @@ class Column extends CompositeElement
     }
 
     /**
-     * Breakpoint from which the width applies (below it the column takes the full width).
-     * Use an empty string to apply the width on every screen size.
+     * Breakpoint from which the width applies (below it the column takes the full width): sm, md (default), lg, xl or
+     * xxl. Use an empty string to apply the width on every screen size.
      */
     public function setBreakpoint(string $breakpoint): static
     {

@@ -7,7 +7,7 @@ namespace Rem42\SyliusUiShow\Model\Layout;
 use Rem42\SyliusUiShow\Model\CompositeElement;
 
 /**
- * Renders its fields using the Tabler "datagrid" component (title above value, responsive grid).
+ * Renders its fields on a responsive grid, each label above its value.
  */
 class Datagrid extends CompositeElement
 {

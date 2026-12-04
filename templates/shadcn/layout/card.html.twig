@@ -9,12 +9,8 @@
     {%- endif %}
     <div class="{{ flush ? (element.hasHeader ? 'border-t' : '') : 'px-4' }} {{ element.bodyClass }}" data-slot="card-content">
         <div class="grid grid-cols-12 gap-4">
-            {%- for child in element.children -%}
-                {%- if child.type == 'column' -%}
-                    {{ rem42_sylius_ui_show_render(child, resource) }}
-                {%- else -%}
-                    <div class="col-span-12 min-w-0">{{ rem42_sylius_ui_show_render(child, resource) }}</div>
-                {%- endif -%}
+            {%- for column in element.columns -%}
+                {{ rem42_sylius_ui_show_render(column, resource) }}
             {%- endfor -%}
         </div>
     </div>

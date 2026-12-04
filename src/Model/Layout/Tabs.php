@@ -7,7 +7,7 @@ namespace Rem42\SyliusUiShow\Model\Layout;
 use Rem42\SyliusUiShow\Model\CompositeElement;
 
 /**
- * Renders its {@see Tab} children as Bootstrap tabs inside a card.
+ * Renders its {@see Tab} children as tabs inside a card.
  */
 class Tabs extends CompositeElement
 {

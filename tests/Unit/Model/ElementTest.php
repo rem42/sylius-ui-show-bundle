@@ -103,6 +103,23 @@ final class ElementTest extends TestCase
 
         self::assertSame(['a', 'b'], array_keys($tabs->getChildren()));
         self::assertSame(['a', 'sep', 'b'], array_keys($nav->getChildren()));
+        self::assertSame(['a', 'b'], array_keys($nav->getPanes()));
+        self::assertTrue($nav->isDivider($nav->getChildren()['sep']));
+        self::assertFalse($nav->isDivider($nav->getChildren()['a']));
+    }
+
+    public function testGridLayoutsWrapNonColumnChildrenInAFullWidthColumn(): void
+    {
+        $side = Column::create('side', ['width' => 4]);
+        $section = Section::create('row')->withChildren($side, Card::create('details')->setPriority(10));
+
+        $columns = $section->getColumns();
+
+        self::assertSame(['details', 'side'], array_keys($columns));
+        self::assertSame($side, $columns['side']);
+        self::assertSame(12, $columns['details']->getWidth());
+        self::assertSame(['details'], array_keys($columns['details']->getChildren()));
+        self::assertSame(['side'], array_keys(Card::create('card')->withChildren($side)->getColumns()));
     }
 
     public function testReplaceChildKeepsThePosition(): void
